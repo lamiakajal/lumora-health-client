@@ -27,7 +27,7 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
         <p className="mt-8 text-center text-sm text-muted-foreground">{footer}</p>
       </Reveal>
 
-      <div className="relative hidden overflow-hidden rounded-r-card bg-gradient-to-br from-[#0d9488] via-[#0b7a82] to-[#0b4f6c] p-10 text-white lg:block">
+      <div className="relative hidden overflow-hidden rounded-r-card bg-[#0b5d6b] p-10 text-white lg:block">
         <div
           aria-hidden="true"
           className="absolute -right-16 -top-16 size-64 animate-float rounded-full bg-white/10"
