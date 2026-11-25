@@ -48,7 +48,7 @@ export function HeroVisual({ photo }: { photo?: string | null }) {
         initial={{ opacity: 0, scale: 0.94 }}
         animate={ready ? { opacity: 1, scale: 1 } : undefined}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 overflow-hidden rounded-b-[2.5rem] rounded-t-[999px] border bg-gradient-to-b from-soft to-primary/20"
+        className="absolute inset-0 overflow-hidden rounded-b-[2.5rem] rounded-t-[999px] border bg-soft"
       >
         {photo ? (
           <Image
