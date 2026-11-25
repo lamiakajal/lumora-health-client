@@ -38,7 +38,7 @@ export function AboutVisual() {
 
   return (
     <div className="relative">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-card border bg-gradient-to-br from-[#0d9488] to-[#0b5d6b] shadow-lift">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-card border bg-[#0b5d6b] shadow-lift">
         {photo ? (
           <Image
             src={photo}
