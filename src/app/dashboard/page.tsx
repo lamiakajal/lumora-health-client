@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { AvailabilityEditor } from "@/components/dashboard/availability-editor";
 import { ProviderBookings } from "@/components/dashboard/provider-bookings";
 import { PageHero } from "@/components/layout/page-hero";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
+import { apiGet } from "@/lib/api/server";
+import type { ProviderDashboard } from "@/lib/api/types";
 import { requireRole } from "@/lib/auth/session";
-import {
-  getEditorAvailability,
-  getProviderForUser,
-  listProviderBookings,
-} from "@/lib/booking/provider-service";
 import { localDateOf } from "@/lib/booking/time";
 
 export const metadata: Metadata = {
@@ -29,11 +25,10 @@ function Stat({ label, value }: { label: string; value: number }) {
 
 async function DashboardContent() {
   // Only "doctor" accounts get in. Everyone else sees a 404, so this page is not advertised.
-  const { user } = await requireRole(["doctor"], "/dashboard");
-  await connection(); // this page is personal and always rendered fresh
-  const provider = await getProviderForUser(user.id);
+  await requireRole(["doctor"], "/dashboard");
+  const data = await apiGet<ProviderDashboard>("/api/provider/dashboard");
 
-  if (!provider) {
+  if (!data.provider) {
     return (
       <main id="main">
         <PageHero
@@ -46,10 +41,7 @@ async function DashboardContent() {
     );
   }
 
-  const [bookings, availability] = await Promise.all([
-    listProviderBookings(provider._id),
-    getEditorAvailability(provider),
-  ]);
+  const { provider, bookings, availability } = data;
 
   const now = new Date();
   const today = localDateOf(now, provider.timezone);
