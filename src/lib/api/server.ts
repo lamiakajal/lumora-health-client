@@ -18,10 +18,15 @@ export class ApiError extends Error {
  */
 export async function apiRequest(path: string): Promise<Response> {
   const incoming = await headers();
-  return fetch(`${API_URL}${path}`, {
-    headers: { accept: "application/json", cookie: incoming.get("cookie") ?? "" },
-    cache: "no-store",
-  });
+  const forwarded: Record<string, string> = {
+    accept: "application/json",
+    cookie: incoming.get("cookie") ?? "",
+  };
+  // Let the API see the visitor's address rather than this server's, for logs and limits.
+  const clientIp = incoming.get("x-forwarded-for");
+  if (clientIp) forwarded["x-forwarded-for"] = clientIp;
+
+  return fetch(`${API_URL}${path}`, { headers: forwarded, cache: "no-store" });
 }
 
 async function errorMessage(res: Response): Promise<string> {
