@@ -106,13 +106,10 @@ export function Toaster() {
             "group relative flex w-[min(24rem,calc(100vw-2rem))] items-start gap-3 overflow-hidden rounded-2xl border bg-card/95 p-4 pl-5 pr-11 font-sans text-foreground shadow-lift backdrop-blur-xl",
             accent,
           ),
-          success:
-            "border-primary/30 before:bg-gradient-to-b before:from-primary before:to-accent",
-          error:
-            "border-red-500/30 before:bg-gradient-to-b before:from-red-500 before:to-rose-400",
-          warning:
-            "border-amber-500/30 before:bg-gradient-to-b before:from-amber-400 before:to-orange-400",
-          info: "border-accent/40 before:bg-gradient-to-b before:from-accent before:to-primary",
+          success: "border-primary/30 before:bg-primary",
+          error: "border-red-500/30 before:bg-red-500",
+          warning: "border-amber-500/30 before:bg-amber-400",
+          info: "border-accent/40 before:bg-accent",
           icon: "mt-0.5",
           content: "flex-1",
           title: "text-[15px] font-bold leading-snug",
