@@ -67,14 +67,16 @@ export function DoctorCard({ doctor, photo, index = 0 }: DoctorCardProps) {
           Next available: {doctor.nextAvailable}
         </p>
 
-        <ButtonLink
-          href={`/book?doctor=${doctor.slug}`}
-          variant="soft"
-          className="mt-5 w-full"
-          arrow
-        >
-          Book now
-        </ButtonLink>
+        <div className="mt-auto pt-5">
+          <ButtonLink
+            href={`/book?doctor=${doctor.slug}`}
+            variant="soft"
+            className="w-full"
+            arrow
+          >
+            Book now
+          </ButtonLink>
+        </div>
       </div>
     </article>
   );
