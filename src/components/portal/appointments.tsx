@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { CancelBookingButton } from "@/components/portal/cancel-booking-button";
+import { apiGet } from "@/lib/api/server";
+import type { PatientBookings } from "@/lib/api/types";
 import { canReschedule } from "@/lib/booking/policy";
 import { isActiveStatus, type BookingStatus } from "@/lib/booking/status";
-import { listBookings } from "@/lib/booking/service";
 import { formatDay, formatTime, timeZoneLabel } from "@/lib/booking/time";
 import { cn } from "@/lib/cn";
 
@@ -20,9 +21,9 @@ const statusLabels: Record<BookingStatus, string> = {
   cancelled: "Cancelled",
 };
 
-/** The signed-in patient's appointments. Reads the database, so render it inside <Suspense>. */
-export async function Appointments({ patientId }: { patientId: string }) {
-  const bookings = await listBookings(patientId);
+/** The signed-in patient's appointments. Reads personal data, so render it inside <Suspense>. */
+export async function Appointments() {
+  const { bookings } = await apiGet<PatientBookings>("/api/bookings");
   const now = new Date();
   const upcoming = bookings.filter((booking) => isActiveStatus(booking.status));
   const history = bookings.filter((booking) => !isActiveStatus(booking.status)).reverse();

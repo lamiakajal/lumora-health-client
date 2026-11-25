@@ -43,7 +43,7 @@ async function PortalContent() {
                 />
               }
             >
-              <Appointments patientId={user.id} />
+              <Appointments />
             </Suspense>
           </div>
         </div>
