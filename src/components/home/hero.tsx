@@ -30,16 +30,6 @@ export function Hero({ photo }: { photo?: string | null }) {
 
   return (
     <section className="relative isolate overflow-hidden">
-      {/* Soft animated background blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-8 -z-10 size-96 animate-float rounded-full bg-primary/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 top-40 -z-10 size-[28rem] animate-float rounded-full bg-accent/15 blur-3xl [animation-delay:-3s]"
-      />
-
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-12 lg:pt-20">
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <div>
@@ -57,7 +47,7 @@ export function Hero({ photo }: { photo?: string | null }) {
             {/* Visible immediately: this is the main content for search engines and LCP. */}
             <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {hero.headlineStart}{" "}
-              <span className="relative inline-block bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              <span className="relative inline-block text-primary">
                 {hero.headlineHighlight}
                 <svg
                   viewBox="0 0 300 12"
