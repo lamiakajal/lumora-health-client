@@ -8,12 +8,7 @@ import { ServiceIcon } from "@/components/ui/service-icon";
 import { facilities, facilitiesCopy } from "@/data/facilities";
 import { useCarousel } from "@/hooks/use-carousel";
 
-const gradients = [
-  "from-[#0d9488] to-[#0b4f6c]",
-  "from-[#0ea5e9] to-[#0369a1]",
-  "from-[#14b8a6] to-[#0f766e]",
-  "from-[#38bdf8] to-[#0d9488]",
-] as const;
+const tones = ["bg-[#0b5d6b]", "bg-[#0369a1]", "bg-[#0f766e]", "bg-[#0b4f6c]"] as const;
 
 type FacilitiesSliderProps = {
   /** Photo paths keyed by facility id, found on the server. */
@@ -82,7 +77,7 @@ export function FacilitiesSlider({ photos }: FacilitiesSliderProps) {
                 className="shrink-0 basis-[82%] snap-start sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] xl:basis-[calc(25%-18px)]"
               >
                 <figure
-                  className={`group relative aspect-[4/5] overflow-hidden rounded-card bg-gradient-to-br ${gradients[index % gradients.length]} shadow-soft transition-shadow duration-300 hover:shadow-lift`}
+                  className={`group relative aspect-[4/5] overflow-hidden rounded-card ${tones[index % tones.length]} shadow-soft transition-shadow duration-300 hover:shadow-lift`}
                 >
                   {photo ? (
                     <Image
@@ -98,7 +93,7 @@ export function FacilitiesSlider({ photos }: FacilitiesSliderProps) {
                       className="absolute left-1/2 top-[38%] size-24 -translate-x-1/2 -translate-y-1/2 text-white/80 transition-transform duration-500 group-hover:scale-110"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06222a]/90 via-[#06222a]/20 to-transparent" />
+                  <div className="absolute inset-0 bg-[#06222a]/50" />
                   <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white">
                     <p className="font-display text-xl font-bold">{facility.title}</p>
                     <p className="mt-1.5 text-sm leading-snug text-white/80">
