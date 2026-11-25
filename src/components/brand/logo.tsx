@@ -12,13 +12,12 @@ type LogoMarkProps = {
 };
 
 /**
- * Brand mark: a teal-to-ocean gradient tile, a medical cross with a heartbeat
+ * Brand mark: a flat teal tile, a medical cross with a heartbeat
  * line running through it, and a small warm "light" spark (Lumora = light).
  * Inside <Logo /> it reacts to hover; with `loop` it animates on its own.
  */
 export function LogoMark({ className, loop = false }: LogoMarkProps) {
   const uid = useId().replace(/:/g, "");
-  const gradientId = `lumora-gradient-${uid}`;
   const clipId = `lumora-clip-${uid}`;
 
   const pulse: MotionProps = loop
@@ -57,24 +56,12 @@ export function LogoMark({ className, loop = false }: LogoMarkProps) {
       transition={{ type: "spring", stiffness: 300, damping: 18 }}
     >
       <defs>
-        <linearGradient
-          id={gradientId}
-          x1="4"
-          y1="2"
-          x2="44"
-          y2="46"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#2dd4bf" />
-          <stop offset="0.55" stopColor="#0d9488" />
-          <stop offset="1" stopColor="#0b4f6c" />
-        </linearGradient>
         <clipPath id={clipId}>
           <rect width="48" height="48" rx="14" />
         </clipPath>
       </defs>
 
-      <rect width="48" height="48" rx="14" fill={`url(#${gradientId})`} />
+      <rect width="48" height="48" rx="14" fill="#0d9488" />
       <g clipPath={`url(#${clipId})`}>
         <circle cx="40" cy="6" r="16" fill="#fff" opacity="0.14" />
         <path d="M0 31C14 22 30 39 48 28V48H0Z" fill="#0b4f6c" opacity="0.2" />
