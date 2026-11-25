@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { LogoMark } from "@/components/brand/logo";
 
 const digit =
-  "font-display text-[7.5rem] font-extrabold leading-none tracking-tighter bg-gradient-to-b from-primary to-primary-deep bg-clip-text text-transparent sm:text-[11rem]";
+  "font-display text-[7.5rem] font-extrabold leading-none tracking-tighter text-primary sm:text-[11rem]";
 
 /** "4 [logo] 4" with floating digits and a heartbeat line that ends in a flatline. */
 export function NotFoundPulse() {
