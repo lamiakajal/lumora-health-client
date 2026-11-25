@@ -23,15 +23,6 @@ const helpfulLinks = [
 export default function NotFound() {
   return (
     <main id="main" className="relative isolate overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-10 -z-10 size-96 animate-float rounded-full bg-primary/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 top-48 -z-10 size-[26rem] animate-float rounded-full bg-accent/15 blur-3xl [animation-delay:-3s]"
-      />
-
       <div className="mx-auto flex max-w-4xl flex-col items-center px-5 py-16 text-center sm:py-24">
         <NotFoundPulse />
 
