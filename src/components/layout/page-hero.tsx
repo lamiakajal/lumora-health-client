@@ -24,15 +24,6 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden border-b bg-soft/60">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 -z-10 size-96 animate-float rounded-full bg-primary/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 left-1/4 -z-10 size-80 animate-float rounded-full bg-accent/15 blur-3xl [animation-delay:-3s]"
-      />
-
       <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
