@@ -31,7 +31,7 @@ export function Hero({ photo }: { photo?: string | null }) {
   return (
     <section className="relative isolate overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-12 lg:pt-20">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <motion.p
               {...fadeUp(0)}
@@ -97,7 +97,7 @@ export function Hero({ photo }: { photo?: string | null }) {
           <HeroVisual photo={photo} />
         </div>
 
-        <motion.div {...fadeUp(0.55)} className="mt-14">
+        <motion.div {...fadeUp(0.55)} className="mt-16 lg:mt-20">
           <p className="mb-3 font-display text-lg font-bold">Find a doctor near you</p>
           <DoctorSearchForm />
         </motion.div>
