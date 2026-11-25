@@ -23,7 +23,7 @@ export function CtaBanner() {
   return (
     <section aria-labelledby="cta-title" className="mx-auto mt-24 max-w-7xl px-5">
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0d9488] via-[#0b7a82] to-[#0b4f6c] text-white shadow-lift">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#0b5d6b] text-white shadow-lift">
           {photo && (
             <Image
               src={photo}
