@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { DoctorAdminRow } from "@/lib/admin/service";
+import type { DoctorAdminRow } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
 
 export function DoctorManager({ doctors }: { doctors: DoctorAdminRow[] }) {

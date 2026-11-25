@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { AdminBookings } from "@/components/admin/admin-bookings";
 import { DoctorManager } from "@/components/admin/doctor-manager";
 import { RevenueChart } from "@/components/admin/revenue-chart";
 import { PageHero } from "@/components/layout/page-hero";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
-import { getAdminOverview } from "@/lib/admin/service";
+import { apiGet } from "@/lib/api/server";
+import type { AdminOverview } from "@/lib/api/types";
 import { requireRole } from "@/lib/auth/session";
 import { formatPrice } from "@/lib/booking/defaults";
 
@@ -50,8 +50,7 @@ function Panel({
 async function AdminContent() {
   // Only "admin" accounts get in. Everyone else sees a 404, so this page is not advertised.
   await requireRole(["admin"], "/admin");
-  await connection(); // always fresh, never cached
-  const overview = await getAdminOverview(new Date());
+  const overview = await apiGet<AdminOverview>("/api/admin/overview");
   const { totals } = overview;
 
   const total = Object.values(totals).reduce((sum, item) => sum + item.count, 0);
