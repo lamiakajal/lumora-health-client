@@ -50,9 +50,20 @@ export function hospitalJsonLd(): JsonLdNode {
       addressCountry: contact.address.country,
     },
     openingHoursSpecification: openingHours,
-    sameAs: Object.values(siteConfig.social),
+    ...(realProfiles.length > 0 ? { sameAs: realProfiles } : {}),
   };
 }
+
+/** Placeholder links to a site's home page say nothing about the business, so they are left out. */
+function hasPath(url: string): boolean {
+  try {
+    return new URL(url).pathname.replace(/\//g, "") !== "";
+  } catch {
+    return false;
+  }
+}
+
+const realProfiles = Object.values(siteConfig.social).filter(hasPath);
 
 export function developerJsonLd(): JsonLdNode {
   const { developer } = siteConfig;
@@ -60,9 +71,11 @@ export function developerJsonLd(): JsonLdNode {
     "@type": "Person",
     "@id": `${base()}/#developer`,
     name: developer.name,
+    alternateName: "lamiakajal",
     url: developer.url,
     jobTitle: "Full Stack Developer",
-    sameAs: [developer.github, developer.linkedin],
+    knowsAbout: ["Full stack development", "Next.js", "React", "Node.js", "MongoDB"],
+    sameAs: [...developer.profiles],
   };
 }
 
