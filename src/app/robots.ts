@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Private areas are never meant to appear in search results.
-        disallow: ["/api/", "/portal", "/dashboard", "/admin", "/login"],
+        disallow: ["/api/", "/portal", "/dashboard", "/admin", "/login", "/register"],
       },
     ],
     sitemap: `${base}/sitemap.xml`,
