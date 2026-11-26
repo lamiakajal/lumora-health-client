@@ -1,0 +1,8 @@
+/* TEAM */
+Developer: Lamia Kajal
+Site: https://lamiakajal.com
+GitHub: https://github.com/lamiakajal
+
+/* SITE */
+Name: Lumora Health
+Stack: Next.js, React, TypeScript, Tailwind CSS, Express, MongoDB
