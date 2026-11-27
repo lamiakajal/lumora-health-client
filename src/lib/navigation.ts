@@ -86,7 +86,6 @@ export const primaryNav: NavItem[] = [
       { label: "FAQs", href: "/faq", description: "Quick answers before your visit." },
     ],
   },
-  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -110,8 +109,6 @@ export const footerNav = {
     { label: "About us", href: "/about" },
     { label: "Our doctors", href: "/doctors" },
     { label: "Locations", href: "/locations" },
-    { label: "Careers", href: "/careers" },
-    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [
