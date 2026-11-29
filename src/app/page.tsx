@@ -26,8 +26,9 @@ export default function Home() {
   // Add public/images/hero.jpg (or .webp/.png) and it is picked up automatically.
   const heroPhoto = findPublicImage("/images/hero");
 
+  // The closing banner runs straight into the footer, so main cancels the footer's top margin.
   return (
-    <main id="main">
+    <main id="main" className="-mb-24">
       <JsonLd data={homeJsonLd(featuredFaqs)} />
       <Hero photo={heroPhoto} />
       <QuickActions />

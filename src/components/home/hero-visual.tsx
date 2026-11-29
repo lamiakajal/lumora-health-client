@@ -37,18 +37,18 @@ function Illustration() {
 }
 
 const cardStyles =
-  "absolute flex items-center gap-3 rounded-2xl border bg-card/95 p-3.5 shadow-lift backdrop-blur animate-float";
+  "flex w-max items-center gap-3 whitespace-nowrap rounded-2xl border bg-card p-3.5 shadow-lift animate-float";
 
 export function HeroVisual({ photo }: { photo?: string | null }) {
   const ready = useSiteReady();
 
   return (
-    <div className="relative mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none">
+    <div className="relative mx-auto aspect-[4/5] w-full max-w-md lg:ml-auto lg:mr-0 lg:max-w-[30rem]">
       <motion.div
         initial={{ opacity: 0, scale: 0.94 }}
         animate={ready ? { opacity: 1, scale: 1 } : undefined}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 overflow-hidden rounded-b-[2.5rem] rounded-t-[999px] border bg-gradient-to-b from-soft to-primary/20"
+        className="absolute inset-0 overflow-hidden rounded-b-[2.5rem] rounded-t-[999px] border bg-soft"
       >
         {photo ? (
           <Image
@@ -56,7 +56,7 @@ export function HeroVisual({ photo }: { photo?: string | null }) {
             alt={heroImageAlt}
             fill
             priority
-            sizes="(min-width: 1024px) 560px, 90vw"
+            sizes="(min-width: 1024px) 480px, 90vw"
             className="object-cover"
           />
         ) : (
@@ -68,7 +68,7 @@ export function HeroVisual({ photo }: { photo?: string | null }) {
         initial={{ opacity: 0, x: -16 }}
         animate={ready ? { opacity: 1, x: 0 } : undefined}
         transition={{ duration: 0.6, delay: 0.5 }}
-        className="absolute -left-3 top-20 sm:-left-8"
+        className="absolute -left-3 top-16 sm:-left-5"
       >
         <div className={cardStyles}>
           <span className="grid size-10 place-items-center rounded-full bg-soft text-primary">
@@ -85,7 +85,7 @@ export function HeroVisual({ photo }: { photo?: string | null }) {
         initial={{ opacity: 0, x: 16 }}
         animate={ready ? { opacity: 1, x: 0 } : undefined}
         transition={{ duration: 0.6, delay: 0.7 }}
-        className="absolute -right-3 bottom-28 sm:-right-8"
+        className="absolute -right-3 bottom-32 sm:-right-5"
       >
         <div className={cardStyles} style={{ animationDelay: "-2s" }}>
           <div className="leading-tight">

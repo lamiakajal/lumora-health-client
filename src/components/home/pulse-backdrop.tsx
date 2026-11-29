@@ -2,15 +2,13 @@
 
 import { motion } from "motion/react";
 
-/** A soft looping heartbeat line and floating circles for the banner background. */
+/** A soft looping heartbeat line for the banner background. */
 export function PulseBackdrop() {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      <div className="absolute -right-16 -top-20 size-72 animate-float rounded-full bg-white/10" />
-      <div className="absolute -bottom-24 left-1/3 size-64 animate-float rounded-full bg-white/10 [animation-delay:-3s]" />
       <svg
         viewBox="0 0 800 120"
         preserveAspectRatio="none"

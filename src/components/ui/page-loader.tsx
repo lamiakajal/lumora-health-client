@@ -103,7 +103,7 @@ export function PageLoader() {
             <div className="w-full">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
+                  className="h-full rounded-full bg-primary"
                   style={{ width: `${percent}%` }}
                 />
               </div>

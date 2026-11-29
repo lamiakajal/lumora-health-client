@@ -21,9 +21,12 @@ export function CtaBanner() {
     findPublicImage("/images/cta-welcome") ?? findPublicImage("/images/team-corridor");
 
   return (
-    <section aria-labelledby="cta-title" className="mx-auto mt-24 max-w-7xl px-5">
+    <section
+      aria-labelledby="cta-title"
+      className="relative isolate mt-24 overflow-hidden bg-[#0b5d6b] text-white"
+    >
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0d9488] via-[#0b7a82] to-[#0b4f6c] text-white shadow-lift">
+        <div className="mx-auto max-w-7xl">
           {photo && (
             <Image
               src={photo}
@@ -35,7 +38,7 @@ export function CtaBanner() {
           )}
           <PulseBackdrop />
 
-          <div className="relative grid gap-10 px-8 py-14 sm:px-14 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:py-20">
+          <div className="relative grid gap-10 px-5 py-16 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:py-24">
             <div>
               <h2
                 id="cta-title"

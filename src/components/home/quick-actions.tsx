@@ -42,13 +42,6 @@ export function QuickActions() {
                 )}
               >
                 <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute -right-12 -top-12 size-44 rounded-full transition-transform duration-500 group-hover:scale-150",
-                    featured ? "bg-white/10" : "bg-primary/[0.06]",
-                  )}
-                />
-                <span
                   className={cn(
                     "relative grid size-14 place-items-center rounded-2xl",
                     featured ? "bg-white/20" : "bg-soft text-primary",

@@ -6,7 +6,7 @@ import { CountUp } from "@/components/ui/count-up";
 /** A progress ring that fills while the percentage counts up. */
 export function SatisfactionRing({ value, label }: { value: number; label: string }) {
   return (
-    <div className="relative overflow-hidden rounded-card bg-gradient-to-br from-[#0d9488] to-[#0b5d6b] p-10 text-white">
+    <div className="relative overflow-hidden rounded-card bg-[#0b5d6b] p-10 text-white">
       <div
         aria-hidden="true"
         className="absolute -right-16 -top-16 size-56 animate-float rounded-full bg-white/10"

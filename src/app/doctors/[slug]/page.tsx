@@ -80,7 +80,7 @@ async function DoctorContent({ params }: Props) {
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
           <div className="overflow-hidden rounded-card border bg-card shadow-soft lg:sticky lg:top-28">
-            <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-gradient-to-br from-[#0d9488] to-[#0b5d6b]">
+            <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-[#0b5d6b]">
               {photo ? (
                 <Image
                   src={photo}

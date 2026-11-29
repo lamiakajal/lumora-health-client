@@ -6,12 +6,7 @@ import { StarIcon } from "@/components/ui/icons-services";
 import type { Doctor } from "@/data/doctors";
 import { getInitials } from "@/lib/text";
 
-const gradients = [
-  "from-[#0d9488] to-[#0b5d6b]",
-  "from-[#0ea5e9] to-[#0369a1]",
-  "from-[#14b8a6] to-[#0f766e]",
-  "from-[#38bdf8] to-[#0d9488]",
-] as const;
+const tones = ["bg-[#0b5d6b]", "bg-[#0369a1]", "bg-[#0f766e]", "bg-[#0b4f6c]"] as const;
 
 type DoctorCardProps = {
   doctor: Doctor;
@@ -26,7 +21,7 @@ export function DoctorCard({ doctor, photo, index = 0 }: DoctorCardProps) {
       <Link
         href={`/doctors/${doctor.slug}`}
         aria-label={`View ${doctor.name}'s profile`}
-        className={`relative grid aspect-[4/3] place-items-center overflow-hidden bg-gradient-to-br ${gradients[index % gradients.length]}`}
+        className={`relative grid aspect-[4/3] place-items-center overflow-hidden ${tones[index % tones.length]}`}
       >
         {photo ? (
           <Image
@@ -72,14 +67,16 @@ export function DoctorCard({ doctor, photo, index = 0 }: DoctorCardProps) {
           Next available: {doctor.nextAvailable}
         </p>
 
-        <ButtonLink
-          href={`/book?doctor=${doctor.slug}`}
-          variant="soft"
-          className="mt-5 w-full"
-          arrow
-        >
-          Book now
-        </ButtonLink>
+        <div className="mt-auto pt-5">
+          <ButtonLink
+            href={`/book?doctor=${doctor.slug}`}
+            variant="soft"
+            className="w-full"
+            arrow
+          >
+            Book now
+          </ButtonLink>
+        </div>
       </div>
     </article>
   );
