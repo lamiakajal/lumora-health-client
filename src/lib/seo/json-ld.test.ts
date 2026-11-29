@@ -5,6 +5,7 @@ import { services } from "@/data/services";
 import {
   breadcrumbJsonLd,
   developerJsonLd,
+  hospitalJsonLd,
   faqJsonLd,
   homeJsonLd,
   physicianJsonLd,
@@ -38,6 +39,26 @@ describe("developerJsonLd", () => {
     const node = developerJsonLd() as { sameAs: string[]; name: string };
     expect(node.name).toBe("Lamia Kajal");
     expect(node.sameAs.some((url) => url.includes("github.com"))).toBe(true);
+    expect(node.sameAs.some((url) => url.includes("linkedin.com"))).toBe(true);
+    expect(node.sameAs.every((url) => url.startsWith("https://"))).toBe(true);
+  });
+
+  it("is known by the username as well as the full name", () => {
+    const node = developerJsonLd() as { alternateName: string; url: string };
+    expect(node.alternateName).toBe("lamiakajal");
+    expect(node.url).toBe("https://lamiakajal.com");
+  });
+
+  it("never publishes contact details", () => {
+    const text = JSON.stringify(developerJsonLd());
+    expect(text).not.toMatch(/wa\.me|@gmail|telephone|phone/i);
+  });
+});
+
+describe("hospitalJsonLd", () => {
+  it("leaves out placeholder social links that only point at a site's home page", () => {
+    const node = hospitalJsonLd() as { sameAs?: string[] };
+    expect(node.sameAs).toBeUndefined();
   });
 });
 

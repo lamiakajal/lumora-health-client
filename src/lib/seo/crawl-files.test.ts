@@ -25,7 +25,16 @@ describe("robots", () => {
   it("keeps private areas out of search results and points to the sitemap", () => {
     const result = robots();
     const rule = Array.isArray(result.rules) ? result.rules[0] : result.rules;
-    expect(rule.disallow).toContain("/admin");
+    for (const path of [
+      "/api/",
+      "/portal",
+      "/dashboard",
+      "/admin",
+      "/login",
+      "/register",
+    ]) {
+      expect(rule.disallow).toContain(path);
+    }
     expect(String(result.sitemap)).toMatch(/\/sitemap\.xml$/);
   });
 });

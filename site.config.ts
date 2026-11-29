@@ -8,7 +8,13 @@ export const siteConfig = {
   tagline: "Modern care, closer to home.",
   description:
     "Lumora Health is a multi-specialty medical group offering same-week appointments, telehealth visits and transparent pricing across the United States and Canada.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // On Vercel the production address is known at build time, so links and the sitemap
+  // are right even if NEXT_PUBLIC_SITE_URL was never set.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   locale: "en-US",
   contact: {
     phone: "(415) 555-0132",
@@ -38,6 +44,19 @@ export const siteConfig = {
     url: "https://lamiakajal.com",
     github: "https://github.com/lamiakajal",
     linkedin: "https://www.linkedin.com/in/lamiakajal",
+    /** Public profiles that search engines can use to connect the name to this site. */
+    profiles: [
+      "https://github.com/lamiakajal",
+      "https://www.linkedin.com/in/lamiakajal",
+      "https://www.youtube.com/@lamiakajal",
+      "https://www.instagram.com/lamiakajal",
+      "https://x.com/lamiakajal",
+      "https://www.behance.net/lamiakajal",
+      "https://www.pinterest.com/lamiakajal",
+      "https://medium.com/@lamiakajal",
+      "https://lamiakajal.blogspot.com",
+      "https://www.facebook.com/lamiakajal",
+    ],
   },
 } as const;
 
