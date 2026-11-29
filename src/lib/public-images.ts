@@ -14,7 +14,11 @@ export function findPublicImage(
 ): string | null {
   const clean = basePath.replace(/^\/+/, "");
   for (const extension of EXTENSIONS) {
-    if (existsSync(path.join(publicDir, `${clean}.${extension}`))) {
+    if (
+      existsSync(
+        path.join(/* turbopackIgnore: true */ publicDir, `${clean}.${extension}`),
+      )
+    ) {
       return `/${clean}.${extension}`;
     }
   }
