@@ -10,7 +10,7 @@ const EXTENSIONS = ["avif", "webp", "jpg", "jpeg", "png"] as const;
  */
 export function findPublicImage(
   basePath: string,
-  publicDir: string = path.join(process.cwd(), "public"),
+  publicDir: string = path.join(/* turbopackIgnore: true */ process.cwd(), "public"),
 ): string | null {
   const clean = basePath.replace(/^\/+/, "");
   for (const extension of EXTENSIONS) {
