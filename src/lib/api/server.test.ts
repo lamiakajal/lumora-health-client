@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/headers", () => ({
-  headers: async () => new Headers({ cookie: "lumora.session_token=abc" }),
+  headers: async () =>
+    new Headers({ cookie: "lumora.session_token=abc", "x-forwarded-for": "203.0.113.9" }),
 }));
 
 const { ApiError, apiGet, apiRequest } = await import("./server");
@@ -19,6 +20,12 @@ describe("apiRequest", () => {
     expect(url).toBe("http://localhost:4000/api/bookings");
     expect(init.headers.cookie).toBe("lumora.session_token=abc");
     expect(init.cache).toBe("no-store");
+  });
+
+  it("passes the visitor's address on to the api", async () => {
+    fetchMock.mockResolvedValue(new Response("{}"));
+    await apiRequest("/api/bookings");
+    expect(fetchMock.mock.calls[0]![1].headers["x-forwarded-for"]).toBe("203.0.113.9");
   });
 });
 
